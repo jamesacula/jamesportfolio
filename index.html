@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #000;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c41e3a;
+        }
+
+ /* Hero Section */
+.hero {
+    margin-top: 70px;
+
+    /* ✅ Added background image while keeping your original gradient */
+    background: 
+        url("Gemini_Generated_Image_5ife4w5ife4w5ife.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 40px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-author {
+            font-size: 14px;
+            color: #c41e3a;
+            font-style: italic;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .hero-image img {
+            max-width: 1000px;
+            max-width: 100%;
+            height: 80%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        /* Content Section */
+        .content-section {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 40px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+/* Single Large Card Layout */
+.single-card-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 80px;
+}
+
+.single-card {
+    background-color: #2a2a2a;
+    padding: 50px 40px;
+    border-radius: 5px;
+    width: 100%;
+    max-width: 900px; /* makes card big */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.single-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+}
+
+.single-card h2 {
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #c41e3a;
+    text-align: center;
+}
+
+.single-card h4 {
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    color: #fff;
+    text-align: center;
+}
+
+.single-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #ccc;
+}
+
+        /* Profiles Section */
+        .profiles-section {
+            background-color: #0a0a0a;
+            padding: 80px 0;
+        }
+
+        .profiles-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .profiles-header h2 {
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .profiles-header p {
+            font-size: 16px;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .profiles-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .profile-card {
+            background-color: #1a1a1a;
+            overflow: hidden;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+        }
+
+.profile-image {
+    width: 100%;
+    height: 300px;               /* fixed card height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;            /* crop anything outside */
+    border-radius: 10px;         /* optional: match card style */
+    background-color: #2a2a2a;  /* fallback color */
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;           /* ✅ fill container without distortion */
+}
+
+
+        .profile-info {
+            padding: 30px;
+        }
+
+        .profile-info h3 {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .profile-info .role {
+            font-size: 14px;
+            color: #c41e3a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .profile-info p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .profiles-slider {
+    position: relative;
+}
+
+.slider-controls {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.slider-controls button {
+    background-color: #c41e3a;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.slider-controls button:hover {
+    background-color: #ffffff;
+    color: #c41e3a;
+}
+
+/* Make grid horizontally scrollable (like a slider) */
+.profiles-grid {
+    display: flex;
+    overflow: hidden;
+    scroll-behavior: smooth;
+    padding: 0 40px;
+    gap: 40px;
+}
+
+/* Side Buttons (Prev/Next left & right side) */
+.side-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #c41e3a;
+    border: none;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 5px;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.side-btn:hover {
+    background-color: #ffffff;
+    color: #c41e3a;
+}
+
+/* Positioning */
+.prev-btn {
+    left: 0;
+}
+
+.next-btn {
+    right: 0;
+}
+
+/* Ensures each card stays same width (3 visible) */
+.profile-card {
+    min-width: calc((1400px - 80px) / 3);
+}
+
+
+/* Reflection Section */
+.reflection-section {
+    max-width: 1400px;
+    margin: 80px auto;
+    padding: 0 40px;
+}
+
+/* Card */
+.reflection-card {
+    background-color: #1a1a1a;
+    padding: 50px 40px;
+    border-radius: 5px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hover effect (same style as other cards) */
+.reflection-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(80, 73, 74, 0.3);
+}
+
+/* Title */
+.reflection-card h2 {
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #c41e3a;
+    text-align: center;
+}
+
+/* Subtitle */
+.reflection-card h4 {
+    font-size: 16px;
+    color: #fff;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+/* Description text */
+.reflection-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #ccc;
+    text-align: justify;
+}
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #c41e3a;
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .cards-grid,
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+/* ABOUT SECTION ORIGINAL */
+.about-section {
+    max-width: 1400px;
+    margin: 80px auto;
+    padding: 0 40px;
+}
+
+.about-wrapper {
+    background-color: #0c0101;
+    padding: 50px 40px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.about-wrapper:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(175, 164, 166, 0.3);
+}
+
+.about-section h2 {
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #c41e3a;
+}
+
+.about-section p {
+    font-size: 15px;
+    color: #faf7f7;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* NEW AUTHOR LAYOUT STYLES */
+.author-top-section {
+    max-width: 1200px;
+    margin: 40px auto 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.profile-card {
+    background-color: rgba(8, 0, 0, 0.9);
+    color: #f7f4f4;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(146, 135, 135, 0.3);
+    width: 100%;          /* makes it take full width of container */
+    max-width: 500px;     /* prevents it from being too wide */
+    margin: 0 auto;       /* centers horizontally */
+}
+
+.profile-card h3 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+.profile-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.profile-image video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;           /* fills the container without distortion */
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 20px;
+    color: #fff;
+}
+
+.photo-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circular-photo {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid rgba(212, 206, 206, 0.5);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.circular-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.author-middle-section {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.large-photo {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.large-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info-card {
+    background-color: rgba(43, 37, 37, 0.9);
+    color: #f1eeee;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.info-card-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.info-card-header .icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.info-card-header h3 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.info-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+.info-card ul {
+    font-size: 14px;
+    line-height: 1.8;
+    padding-left: 20px;
+}
+
+.info-card ul li {
+    margin-bottom: 8px;
+}
+
+.hobbies-section {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hobbies-section h2 {
+    font-size: 48px;
+    font-weight: bold;
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.video-carousel {
+    background-color: rgba(53, 48, 48, 0.8);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-wrapper {
+    width: 100%;
+    max-width: 900px;
+}
+
+video {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 60px;
+    color: #f8f7f7;
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+}
+
+.carousel-arrow.left {
+    left: 20px;
+}
+
+.carousel-arrow.right {
+    right: 20px;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+    .hobbies-section h2 {
+        font-size: 32px;
+    }
+
+    .carousel-arrow {
+        font-size: 40px;
+    }
+
+    .video-carousel {
+        padding: 20px;
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-arrow {
+        font-size: 32px;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 968px) {
+    .author-top-section,
+    .author-middle-section {
+        grid-template-columns: 1fr;
+    }
+
+    .circular-photo {
+        width: 280px;
+        height: 280px;
+    }
+
+    .large-photo {
+        height: 400px;
+    }
+}
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">JAMES</div>
+            <ul class="nav-links">
+                <li><a href="#homepage">Homepage</a></li>
+                <li><a href="#course">Course</a></li>
+                <li><a href="#activity">Activity</a></li>
+                <li><a href="#reflection">Reflection</a></li>
+                <li><a href="#about">About The Author</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="homepage">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>THE MOVEMENT MENTOR: An Continues Learning Teacher that Teach Quality and Holistic Teaching through Movements.</h1>
+                <div class="hero-author">- James Aijon Quintela Acula</div>
+            </div>
+            <div class="hero-image">
+            </div>
+
+            </div>
+        </div>
+    </section>
+
+  <!-- Single Large Card Section -->
+<section class="content-section" id="course">
+    <div class="single-card-wrapper">
+        <div class="single-card">
+            <h2>Course / Subject</h2>
+            <h4>Technology for Teaching and Learning 1</h4>
+
+            <p>
+This course has shown the importance of technology to teaching. It has learned models such as TPACK, SAMR, and ASSURE to help in using technology effectively in lessons. It has also learned about Edgar Dale's Cone of Experience, which helps teachers know how ideas are better understood by students when there is variety in modes of teaching. This course also discussed the 8 M's of teaching: Milieu, Matter, Method, Materials, Media, Motivation, Mastery, and Measurement, where the place of technology in supporting such aspects makes learning interesting. It has also learned the use of digital tools and apps for activities and assessments, which made such teaching practical and more manageable.
+            </p>
+        </div>
+    </div>
+</section>
+
+ <section class="profiles-section" id="activity">
+    <div class="profiles-header">
+        <h2>ACTIVITIES</h2>
+        <p>Activities throughout the Semester</p>
+    </div>
+
+    <!-- Wrapper for slider -->
+    <div class="profiles-slider">
+        
+        <!-- Profiles Grid -->
+        <div class="profiles-grid">
+            <div class="profile-card">
+                <div class="profile-image"><img src="act1.jpg" alt=""></div>
+                <div class="profile-info">
+                    <h3>Reporting</h3>
+                    <div class="role">USE OF ICT AND AI IN THE CLASSROOM</div>
+                    <p></p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-image"><img src="coned.jpg" alt=""></div>
+                <div class="profile-info">
+                    <h3>Reporting</h3>
+                    <div class="role">CONE OF EXPERIENCE</div>
+                    <p></p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-image"><img src="mid.jpg" alt=""></div>
+                <div class="profile-info">
+                    <h3>Examination</h3>
+                    <div class="role">MIDTERM EXAMINATION 1ST SEMESTER S.Y. 2025 - 2026</div>
+                    <p></p>
+                </div>
+            </div>
+
+                        <div class="profile-card">
+                <div class="profile-image"><img src="infograp.jpg" alt=""></div>
+                <div class="profile-info">
+                    <h3>Activity</h3>
+                    <div class="role">INFOGRAPHICS</div>
+                    <p></p>
+                </div>
+            </div>
+
+<div class="profile-card">
+    <div class="profile-image">
+        <video src="advocacy.mp4" autoplay muted loop></video>
+    </div>
+    <div class="profile-info">
+        <h3>Advocacy</h3>
+        <div class="role">ADVOCACY VIDEO</div>
+        <p></p>
+    </div>
+</div>
+
+
+                        <div class="profile-card">
+                <div class="profile-image"><img src="weektalk.jpg" alt=""></div>
+                <div class="profile-info">
+                    <h3>Week Talk</h3>
+                    <div class="role">WEEK TALK: DEAL OR NO DEAL</div>
+                    <p></p>
+                </div>
+            </div>
+
+                
+
+            <!-- Add MORE profile cards here, no limits -->
+
+        </div>
+
+  <div class="profiles-slider">
+
+    <!-- Side Nav Buttons -->
+    <button class="side-btn prev-btn">⟨</button>
+
+    <div class="profiles-grid">
+        <!-- your profile-cards here (no change) -->
+    </div>
+
+    <button class="side-btn next-btn">⟩</button>
+
+</div>
+
+
+    </div>
+</section>
+
+
+<!-- Reflection Section -->
+<section class="reflection-section" id="reflection">
+    <div class="reflection-card">
+        <h2>Reflection</h2>
+        <h4>End-of-Semester Insights & Learnings</h4>
+
+        <p class="reflection-text">
+           Taking PCK-2 with Sir Jake helped me realize how important technology is in teaching and how it makes lessons more engaging and easier to learn. I realized that the use of technology doesn't involve just showing slides or videos but choosing the right tools that would actually support the lesson and help students participate better. Sir Jake was clear in explaining the concepts and making the activities easier to handle and less stressful. This course also taught me to be more creative and responsible when planning lessons involving digital tools. I'm grateful that PCK-2 made me feel so much more prepared and confident as a future teacher, and I know the things I learned here will be useful.
+        </p>
+    </div>
+</section>
+
+<!-- About the Author Section -->
+<section class="about-section" id="about">
+    <div class="about-wrapper">
+
+        <h2>About the Author</h2>
+
+        <!-- INSERTED FULL AUTHOR LAYOUT HERE -->
+        <!-- Top Section: Profile Info and Photo -->
+        <div class="author-top-section">
+            <div class="profile-card">
+                <h3>Name: James Aijon Q. Acula</h3>
+                <h3>Birthday: April 18, 2005</h3>
+                <h3>Address: Brgy. Macogon Labo Camarines Norte</h3>
+                <p>My journey combines my deep appreciation for teaching, sports, and overall wellness. I am passionate about using physical education as a powerful tool to inspire others, promote healthy lifestyles, and cultivate discipline and teamwork through various athletic activities.</p>
+                <div class="social-icons">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aculaaijon@gmail.com" target="_blank">✉</a>
+                    <a href="https://www.facebook.com/jamesaijon.acula.5?mibextid=ZbWKwL" target="_blank">f</a>
+                    <a href="https://wa.me/639944359034" target="_blank">W</a>
+
+                </div>
+            </div>
+            <div class="photo-section">
+                <div class="circular-photo">
+                    <img src="james.jpg" alt="Profile Photo">
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle Section: Large Photo, Educational Journey, Achievements -->
+        <div class="author-middle-section">
+            <div class="large-photo">
+                <img src="bball.jpg" alt="Large Photo">
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-header">
+                    <div class="icon">🎓</div>
+                    <h3>Educational Journey</h3>
+                </div>
+                <p>My educational journey commenced at Macogon Elementary School, where I successfully completed my elementary studies. I continued my secondary education at Daguit National High School. Following this, I graduated from senior high school at Vinzons Pilot High School. (With Honors)</p>
+                <p>Currently, I am pursuing a Bachelor of Physical Education (BPED) at Camarines Norte State College (CNSC). My academic path reflects my commitment to lifelong learning, personal growth, and my unwavering goal of becoming an effective and dedicated educator in the field of physical education.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-header">
+                    <div class="icon">🏆</div>
+                    <h3>Achievements</h3>
+                </div>
+                <p><strong>(With Honor) high school graduates</strong></p>
+                <ul>
+                    <li>3 Day League Champion S2, Sunday hoopers</li>
+                    <li>Champion, MVP, Mythical Five, Inter Brgy league</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- Hobbies Section -->
+<div class="hobbies-section">
+    <h2>Hobbies</h2>
+
+    <div class="video-carousel">
+        <span class="carousel-arrow left">‹</span>
+
+        <div class="video-wrapper">
+            <video id="carouselVideo" controls></video>
+        </div>
+
+        <span class="carousel-arrow right">›</span>
+    </div>
+</div>
+
+<script>
+    // ====== VIDEO LIST ======
+    const videos = [
+        "dance.mp4",
+        "ml.mp4",
+        "sport.mp4"
+    ];
+
+    let currentVideo = 0;
+    const videoPlayer = document.getElementById("carouselVideo");
+
+    // Load first video
+    videoPlayer.src = videos[currentVideo];
+
+    // Next arrow
+    document.querySelector(".carousel-arrow.right").addEventListener("click", () => {
+        currentVideo = (currentVideo + 1) % videos.length;
+        videoPlayer.src = videos[currentVideo];
+        videoPlayer.play();
+    });
+
+    // Prev arrow
+    document.querySelector(".carousel-arrow.left").addEventListener("click", () => {
+        currentVideo = (currentVideo - 1 + videos.length) % videos.length;
+        videoPlayer.src = videos[currentVideo];
+        videoPlayer.play();
+    });
+</script>
+
+
+    </div>
+</section>
+
+
+
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div class="copyright">
+            © 2025 James Acula. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+
+    <script>
+        let currentSlide = 0;
+
+        function nextSlide() {
+            // Add your slide transition logic here
+            console.log('Next slide');
+        }
+
+        function previousSlide() {
+            // Add your slide transition logic here
+            console.log('Previous slide');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+<script>
+const grid = document.querySelector(".profiles-grid");
+const prevBtn = document.querySelector(".prev-btn");
+const nextBtn = document.querySelector(".next-btn");
+
+const cardWidth = document.querySelector(".profile-card").offsetWidth + 40; 
+const visibleCards = 3; 
+const scrollAmount = cardWidth * visibleCards;
+
+nextBtn.addEventListener("click", () => {
+    grid.scrollBy({ left: scrollAmount, behavior: "smooth" });
+});
+
+prevBtn.addEventListener("click", () => {
+    grid.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+});
+</script>
+
+
+
+</body>
+</html>
